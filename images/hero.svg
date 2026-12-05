@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img">
+  <title>계단을 한 칸씩 오르는 계획 일러스트</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcebe4"/>
+      <stop offset="1" stop-color="#f6e4cd"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="420" rx="32" fill="url(#bg)"/>
+
+  <!-- 소소한 장식 -->
+  <circle cx="452" cy="56" r="7" fill="#e08a3c"/>
+  <circle cx="486" cy="108" r="4" fill="#ffffff"/>
+  <circle cx="300" cy="70" r="5" fill="#ffffff"/>
+  <circle cx="236" cy="196" r="3" fill="#e08a3c"/>
+
+  <!-- 점선 경로 -->
+  <path d="M104 268 C 160 196, 270 150, 384 112" fill="none" stroke="#e08a3c" stroke-width="4"
+        stroke-linecap="round" stroke-dasharray="1 12"/>
+
+  <!-- 계단 -->
+  <rect x="80" y="290" width="80" height="60" rx="10" fill="#a9d3c5"/>
+  <rect x="170" y="240" width="80" height="110" rx="10" fill="#7bbba7"/>
+  <rect x="260" y="190" width="80" height="160" rx="10" fill="#4f9c87"/>
+  <rect x="350" y="140" width="80" height="210" rx="10" fill="#2f6f62"/>
+
+  <!-- 바닥 -->
+  <rect x="48" y="338" width="424" height="18" rx="9" fill="#bcd5ca"/>
+
+  <!-- 계단마다 완료 표시 -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="318" r="14"/>
+    <circle cx="210" cy="268" r="14"/>
+    <circle cx="300" cy="218" r="14"/>
+  </g>
+  <g fill="none" stroke="#2f6f62" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M113 318 l5 5 l9 -10"/>
+    <path d="M203 268 l5 5 l9 -10"/>
+    <path d="M293 218 l5 5 l9 -10"/>
+  </g>
+
+  <!-- 꼭대기 깃발 -->
+  <line x1="390" y1="140" x2="390" y2="78" stroke="#1f2a2c" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="392,80 440,96 392,112" fill="#e08a3c"/>
+
+  <!-- 달력 카드 -->
+  <rect x="52" y="52" width="156" height="124" rx="16" fill="#1f2a2c" opacity="0.08"/>
+  <rect x="48" y="44" width="156" height="124" rx="16" fill="#ffffff"/>
+  <rect x="48" y="44" width="156" height="34" rx="16" fill="#e08a3c"/>
+  <rect x="48" y="62" width="156" height="16" fill="#e08a3c"/>
+  <rect x="78" y="34" width="8" height="22" rx="4" fill="#1f2a2c"/>
+  <rect x="166" y="34" width="8" height="22" rx="4" fill="#1f2a2c"/>
+
+  <circle cx="70" cy="100" r="8" fill="#2f6f62"/>
+  <path d="M66 100 l3 3 l5 -6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="88" y="96" width="92" height="8" rx="4" fill="#cfdcd6"/>
+
+  <circle cx="70" cy="124" r="8" fill="#2f6f62"/>
+  <path d="M66 124 l3 3 l5 -6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="88" y="120" width="70" height="8" rx="4" fill="#cfdcd6"/>
+
+  <circle cx="70" cy="148" r="8" fill="none" stroke="#2f6f62" stroke-width="2.4"/>
+  <rect x="88" y="144" width="84" height="8" rx="4" fill="#2f6f62" opacity="0.35"/>
+</svg>
