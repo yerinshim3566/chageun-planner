@@ -9,6 +9,8 @@
    그림일기   :root.kitsch   - 크림색 종이, 분홍 포인트, 손글씨 글꼴
    테마는 상단의 선택 상자에서 고르고, 선택한 값은 localStorage에 저장돼요. */
 :root {
+  --icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
   --bg: #f7f7f8;
   --surface: #ffffff;
   --surface-2: #f0f0f2;
@@ -32,7 +34,9 @@
 }
 
 :root.dark {
-  color-scheme: dark;
+  color-scheme: dark; /* 기본 입력 요소를 어두운 화면에 맞게 */
+  --icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d1de' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d1de' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
   --bg: #0f1115;
   --surface: #171a21;
   --surface-2: #1f232c;
@@ -51,6 +55,8 @@
 }
 
 :root.kitsch {
+  --icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3636' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3636' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
   --bg: #fff6e0;
   --surface: #fffdf6;
   --surface-2: #ffeaf0;
@@ -448,19 +454,50 @@ img {
   border-color: var(--accent);
 }
 
+/* 날짜·시간 입력칸
+   - 아이폰(Safari)에서 칸이 옆으로 튀어나오지 않게 너비를 고정
+   - 브라우저 기본 아이콘은 테마에 따라 안 보이거나(야간) 아예 없어서(아이폰),
+     테마 색으로 그린 달력·시계 아이콘을 배경으로 직접 넣는다. */
 input[type="date"].field__input,
 input[type="time"].field__input {
+  position: relative;
   display: block;
   min-width: 0;
   max-width: 100%;
   min-height: 52px;
+  padding-right: 46px;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 20px 20px;
   -webkit-appearance: none;
   appearance: none;
+}
+
+input[type="date"].field__input {
+  background-image: var(--icon-date);
+}
+
+input[type="time"].field__input {
+  background-image: var(--icon-time);
 }
 
 input[type="date"].field__input::-webkit-date-and-time-value,
 input[type="time"].field__input::-webkit-date-and-time-value {
   text-align: left;
+}
+
+/* PC 크롬·엣지: 기본 아이콘은 투명하게 만들되, 그 자리를 누르면 달력·시계가 열리도록 남겨 둔다. */
+input[type="date"].field__input::-webkit-calendar-picker-indicator,
+input[type="time"].field__input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .field__input[aria-invalid="true"] {
