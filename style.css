@@ -32,6 +32,7 @@
 }
 
 :root.dark {
+  color-scheme: dark;
   --bg: #0f1115;
   --surface: #171a21;
   --surface-2: #1f232c;
@@ -445,6 +446,21 @@ img {
 
 .field__input:hover {
   border-color: var(--accent);
+}
+
+input[type="date"].field__input,
+input[type="time"].field__input {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 52px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="date"].field__input::-webkit-date-and-time-value,
+input[type="time"].field__input::-webkit-date-and-time-value {
+  text-align: left;
 }
 
 .field__input[aria-invalid="true"] {
